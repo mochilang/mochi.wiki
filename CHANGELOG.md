@@ -2,6 +2,37 @@
 
 All notable changes to the Mochi programming language are documented in this file.
 
+## [0.2.5] – 2025-06-01
+
+### Added
+
+* Full implementation of the Mochi compiler and virtual machine (VM), providing end-to-end execution from parsed AST to runtime evaluation.
+* Bytecode instruction set and stack-based VM engine supporting arithmetic, comparison, control flow, function calls, list/map literals, and built-in functions.
+* Constant folding for binary expressions with literal operands, including arithmetic (`+`, `*`, etc.), comparison (`==`, `<`, etc.), and list concatenation.
+* Compile-time evaluation of pure user-defined functions when invoked with constant arguments (e.g., `sum(10)` → `55`), enabling early computation and performance gains.
+* `OpDefineFun` and `OpCall` instructions with support for lexical closures and recursive function execution.
+* Debug logging for both compiler and VM execution, including stack inspection and instruction tracing.
+* Built-in functions: `print`, `len`, `now`, and `json`, accessible via `OpConst` and `OpCall`.
+* Bytecode-level `OpMakeList`, `OpMakeMap`, `OpIndex`, and `OpGetAttr` for working with structured literals and dynamic data.
+
+### Changed
+
+* Replaced early interpreter-based execution with VM-based bytecode model.
+* Simplified function body representation using linear `[]Instruction` chunks.
+* Updated compiler stack simulation (`stackDepth`) for validation of balanced push/pop semantics during code generation.
+
+### Fixed
+
+* Corrected handling of operator precedence in binary expressions.
+* Addressed stack underflow in `OpCall` and `OpReturn` for deeply nested calls.
+
+### Notes
+
+* Function call folding is currently limited to pure functions with constant arguments and basic operations; runtime evaluation is used to simulate execution during compile time.
+* List folding is supported for literal concatenation, but runtime list operations remain dynamic.
+* This version forms the foundation for further optimization, including static typing, closure capture analysis, and performance tuning of the VM stack model.
+
+
 ## [0.2.4] – 2025-05-31
 
 ### Added
