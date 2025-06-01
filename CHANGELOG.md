@@ -2,6 +2,37 @@
 
 All notable changes to the Mochi programming language are documented in this file.
 
+## [0.2.4] – 2025-05-31
+
+### Added
+
+* Introduced initial [benchmark suite](https://github.com/mochi-lang/mochi/tree/main/bench) comparing Mochi against Python, TypeScript, and Go templates.
+* Added `math` benchmark templates covering:
+
+  * Iterative and recursive factorial
+  * Fibonacci (iterative and recursive)
+  * Prime counting
+  * Matrix multiplication
+  * Sum and multiplication loops
+* Included `bench/runner.go` for consistent execution and output aggregation.
+
+### Changed
+
+* Refactored `evalBinaryExpr` with a fast path for `int + int` specialization, reducing arithmetic overhead in tight loops.
+* Improved arithmetic expression evaluation order by explicitly applying operator precedence.
+* Enhanced performance logging in benchmark harness with timing normalization across languages.
+
+### Fixed
+
+* Corrected `now()` implementation to return nanoseconds (int64) for accurate duration measurement.
+* Fixed logic in benchmark templates where loop upper bounds were off-by-one in `range` expressions.
+* Addressed incorrect duration reporting in `prime_count` and `fib_rec` benchmarks due to warm-up effects.
+
+### Performance Notes
+
+While Mochi remains significantly slower than Go and Python due to AST-walking evaluation, this release reduces arithmetic overhead in many microbenchmarks. Benchmarks now provide a clear baseline to track performance regressions and future interpreter optimizations.
+
+
 ## [0.2.3] - 2025-05-21
 
 ### ✨ Added
