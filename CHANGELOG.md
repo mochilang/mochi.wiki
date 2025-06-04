@@ -1,6 +1,98 @@
 # 📦 CHANGELOG.md
 
+## [0.2.9] – 2025-06-06
+
+### Added
+
+* TypeScript compiler for generating `.ts` output via `mochi build --ts`
+* Integrated benchmarks that compile to Go and TypeScript with checked-in results
+
+### Changed
+
+* `mochi build` emits runtime helpers only when necessary
+* Benchmarks use `performance.now` for accurate Deno timings
+* Documentation covers new CLI options and Makefile tasks
+
+### Fixed
+
+* Minor Makefile issue affecting builds
+
+
 All notable changes to the Mochi programming language are documented in this file.
+
+## [0.2.8] – 2025-06-05
+
+### Added
+
+* `mochi build` command to compile Mochi source files into standalone binaries
+* `mochi build --ts` flag to generate TypeScript instead of a binary
+* Distribution via `npx` (`mochilang/mochi` or `@mochilang/mochi`) without local installation
+* `mochi_eval` and `mochi_cheatsheet` tools exposed through the MCP server
+
+### Changed
+
+* Replaced the external `mcp-go` dependency with a minimal built‑in server
+* Introduced a tagged `Value` type for better interpreter performance
+* Benchmarks updated with a target that ensures the benchmark binary is built
+* Slimmer npm package and new `make publish-npm` target
+* Expanded parser, type checker and interpreter tests
+
+### Fixed
+
+* Clearer runtime errors for invalid slice and map usage
+* Addressed type unification and parameter checking issues
+
+## [0.2.7] – 2025-06-04
+
+### Added
+
+* Mutable variable bindings via the `var` keyword
+
+### Changed
+
+* `let` variables are now immutable and assignments to them will fail at compile time or runtime
+
+
+## [0.2.6] – 2025-06-01
+
+### Added
+
+* Support for `for-in` loops over lists and maps, enabling iteration with the following pattern:
+
+  ```mochi
+  let items = [1, 2, 3]
+  for item in items {
+    print(item)
+  }
+
+  let users = {"alice": 1, "bob": 2}
+  for user in users {
+    print(user)
+  }
+  ```
+
+* Bytecode compilation and VM execution support for both:
+
+  * Range-based `for x in start..end {}` loops.
+  * Collection-based `for x in expr {}` loops (lists and maps).
+
+* New compiler helper to detect and compile index expressions (e.g. `scores["alice"]`).
+
+* Enhanced runtime handling of `OpIndex` to support both list and map lookups with bounds checking.
+
+* Internal helper function `extractIndexExpr` for simplifying indexed expression detection in the compiler.
+
+### Changed
+
+* Rewrote `compiler.compileStmt` logic to explicitly detect and handle `AssignStmt` with indexed expressions.
+* Updated `parser.ForStmt` grammar to clearly distinguish range loops from collection loops.
+* Improved debug logging and error messages for out-of-bounds index access in the VM.
+
+### Fixed
+
+* Correct binding of loop variables and temporary state tracking (`__start`, `__end`, `__i`, `__coll`) in compiled bytecode.
+* Resolved edge case where invalid index expressions would silently compile without error.
+* Ensured that `for-in` statements over maps produce deterministic iteration in compiled programs.
 
 ## [0.2.5] – 2025-06-01
 
@@ -32,7 +124,6 @@ All notable changes to the Mochi programming language are documented in this fil
 * List folding is supported for literal concatenation, but runtime list operations remain dynamic.
 * This version forms the foundation for further optimization, including static typing, closure capture analysis, and performance tuning of the VM stack model.
 
-
 ## [0.2.4] – 2025-05-31
 
 ### Added
@@ -63,7 +154,6 @@ All notable changes to the Mochi programming language are documented in this fil
 
 While Mochi remains significantly slower than Go and Python due to AST-walking evaluation, this release reduces arithmetic overhead in many microbenchmarks. Benchmarks now provide a clear baseline to track performance regressions and future interpreter optimizations.
 
-
 ## [0.2.3] - 2025-05-21
 
 ### ✨ Added
@@ -93,6 +183,7 @@ While Mochi remains significantly slower than Go and Python due to AST-walking e
   ```
 
   which now correctly infers `fun(): int`.
+
 
 ## [0.2.2] - 2025-05-20
 
@@ -239,3 +330,4 @@ composability, and testability — ideal for intelligent tools, AI agents, and e
 - Testable components with minimal external dependencies
 - Self-contained golden test framework
 - Support for `Mochi` as a compiler backend or teaching tool
+
